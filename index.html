@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonia Artisan 2.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#f5f5f5;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:100vh;overflow:hidden;}
+
+/* Splash Screen */
+#splash{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;color:#fff;z-index:1000;transition:opacity 0.5s ease;}
+#splash h1{font-size:3rem;background:linear-gradient(90deg, blue, red, green);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 1s infinite alternate;}
+#splash p{margin-top:10px;font-size:1.2rem;color:#fff;}
+@keyframes glow{from{text-shadow:0 0 10px #fff;} to{text-shadow:0 0 30px #fff;}}
+
+/* Login Screen */
+#loginScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;width:100%;}
+#loginScreen input{margin:5px;padding:8px;width:60%;border-radius:8px;border:1px solid #ccc;}
+#loginScreen button{padding:10px 20px;margin-top:10px;border-radius:8px;border:none;background:#00acc1;color:#fff;cursor:pointer;transition:.3s;}
+#loginScreen button:hover{background:#007c91;}
+
+/* App Container */
+.app-container{display:flex;flex-direction:column;width:100%;max-width:500px;height:100vh;border-left:1px solid #ccc;border-right:1px solid #ccc;background:#e0f7fa;position:relative;}
+
+/* Header */
+.app-header{padding:15px;background:#00acc1;color:#fff;text-align:center;font-size:1.5rem;font-weight:bold;position:relative;}
+.features-btn{position:absolute;top:15px;right:15px;background:#fff;color:#00acc1;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;transition:0.3s;}
+.features-btn:hover{background:#00acc1;color:#fff;}
+#logoutBtn{position:absolute;top:15px;left:15px;background:#fff;color:#00acc1;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;transition:0.3s;}
+#logoutBtn:hover{background:#007c91;color:#fff;}
+
+/* Chat Box */
+.chat-box{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;}
+.message{max-width:70%;margin-bottom:10px;padding:10px 12px;border-radius:15px;word-wrap:break-word;}
+.message.user{align-self:flex-end;background:#ffccbc;color:#000;}
+.message.sonia{align-self:flex-start;background:#fff9c4;color:#000;}
+
+/* Chat Input */
+.chat-input{display:flex;padding:10px;background:#b2ebf2;}
+.chat-input input{flex:1;padding:16px;border-radius:25px;border:1px solid #ccc;font-size:1rem;}
+.chat-input button{margin-left:10px;padding:14px 18px;background:#00acc1;color:#fff;border:none;border-radius:25px;font-weight:bold;cursor:pointer;transition:0.3s;}
+.chat-input button:hover{background:#007c91;}
+
+/* Flyout Features */
+.flyout{position:absolute;top:55px;right:15px;width:240px;background:#fff;border:1px solid #ccc;border-radius:12px;box-shadow:0 4px 8px rgba(0,0,0,0.2);padding:10px;display:none;flex-direction:column;z-index:10;}
+.flyout h4{margin-bottom:8px;color:#00acc1;}
+.flyout button{margin:4px 0;padding:6px 10px;border:none;background:#00acc1;color:#fff;border-radius:8px;cursor:pointer;transition:0.3s;}
+.flyout button:hover{background:#007c91;}
+
+/* Modal Popup */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;z-index:1000;}
+.modal-content{background:#e0f7fa;padding:20px;width:90%;max-width:400px;border-radius:12px;position:relative;max-height:80vh;overflow-y:auto;}
+.modal-content h4{margin-bottom:10px;color:#007c91;}
+.modal-content button.close-btn{position:absolute;top:10px;right:10px;background:#00acc1;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;}
+.modal-content button.close-btn:hover{background:#007c91;color:#fff;}
+.modal-content input, .modal-content textarea{width:100%;padding:8px;margin:5px 0;border-radius:8px;border:1px solid #ccc;}
+.modal-content button.action-btn{padding:10px 15px;margin-top:5px;background:#00acc1;color:#fff;border:none;border-radius:8px;cursor:pointer;}
+.modal-content button.action-btn:hover{background:#007c91;}
+
+/* Neon Blue / Gold Theme Toggle */
+.neon-blue{background:#00f; color:#fff; text-shadow:0 0 5px #0ff,0 0 10px #0ff;}
+.glow-gold{background:#ffd700; color:#000; text-shadow:0 0 5px #ff0,0 0 10px #ff0;}
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+    <h1>GeofonX</h1>
+    <p>African Tech Router - v2.0</p>
+</div>
+
+<!-- Login Screen -->
+<div id="loginScreen">
+    <h1>Welcome to Sonia Artisan 😎</h1>
+    <input type="text" id="username" placeholder="Enter your name (Buddy)">
+    <input type="number" id="age" placeholder="Enter your age">
+    <input type="text" id="bio" placeholder="Write a short bio (optional)">
+    <button id="loginBtn" class="neon-blue">Start Chatting!</button>
+</div>
+
+<!-- App Container -->
+<div class="app-container" id="app" style="display:none;">
+    <header class="app-header">
+        SONIA ARTISAN 😎
+        <button class="features-btn" id="featuresBtn">Features</button>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <!-- Chat Box -->
+    <div class="chat-box" id="chatBox"></div>
+
+    <!-- Chat Input -->
+    <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Type something fun... 😎">
+        <button id="sendBtn">Send</button>
+    </div>
+
+    <!-- Flyout Features -->
+    <div class="flyout" id="flyout">
+        <h4>Features</h4>
+        <button onclick="openModal('STEM')">STEM Mode</button>
+        <button onclick="openModal('Games')">Game Zone</button>
+        <button onclick="openModal('Creativity')">Creativity Lab</button>
+        <button onclick="openModal('Personal')">Diary/Safe</button>
+        <button onclick="openModal('Fun')">Fun Zone</button>
+        <button onclick="openModal('Teach')">Teach Mode</button>
+    </div>
+</div>
+
+<!-- Modal Template -->
+<div class="modal" id="featureModal">
+    <div class="modal-content" id="modalContent">
+        <button class="close-btn" onclick="closeModal()">X</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const splash=document.getElementById('splash');
+const loginScreen=document.getElementById('loginScreen');
+const app=document.getElementById('app');
+const loginBtn=document.getElementById('loginBtn');
+const logoutBtn=document.getElementById('logoutBtn');
+const featuresBtn=document.getElementById('featuresBtn');
+const flyout=document.getElementById('flyout');
+const chatBox=document.getElementById('chatBox');
+const messageInput=document.getElementById('messageInput');
+const sendBtn=document.getElementById('sendBtn');
+const featureModal=document.getElementById('featureModal');
+const modalBody=document.getElementById('modalBody');
+
+// ---------- Splash ----------
+setTimeout(()=>{
+    splash.style.opacity = 0;
+    setTimeout(()=>{splash.style.display='none'; checkLogin();},200); // <--- very short now
+},800);
+
+// ---------- Login ----------
+function checkLogin(){
+    const user = localStorage.getItem('buddyName');
+    if(user){
+        loginScreen.style.display = 'none';
+        app.style.display = 'flex';
+        addMessage('sonia', `Welcome back ${user} 😎`);
+    } else {
+        loginScreen.style.display = 'flex';
+        app.style.display = 'none';
+    }
+}
+
+loginBtn.addEventListener('click',()=>{
+    const username=document.getElementById('username').value;
+    const age=document.getElementById('age').value;
+    const bio=document.getElementById('bio').value;
+    if(!username||!age){alert('Please enter name and age 😏');return;}
+    localStorage.setItem('buddyName',username);
+    localStorage.setItem('buddyAge',age);
+    localStorage.setItem('buddyBio',bio);
+    checkLogin();
+});
+
+logoutBtn.addEventListener('click',()=>{
+    localStorage.clear();
+    location.reload();
+});
+
+// ---------- Flyout ----------
+featuresBtn.addEventListener('click',()=>{flyout.style.display=flyout.style.display==='flex'?'none':'flex';});
+
+// ---------- Chat ----------
+function addMessage(sender,text){
+    const div=document.createElement('div');
+    div.classList.add('message',sender);
+    div.innerHTML=text.replace(/\n/g,'<br>');
+    chatBox.appendChild(div);
+    chatBox.scrollTop=chatBox.scrollHeight;
+}
+sendBtn.addEventListener('click',()=>{
+    processMessage(messageInput.value);
+    messageInput.value='';
+});
+messageInput.addEventListener('keypress',e=>{
+    if(e.key==='Enter'){
+        processMessage(messageInput.value);
+        messageInput.value='';
+    }
+});
+
+// ---------- English Responses ----------
+const englishResponses={
+"hi":["Heyyy! 😎","Yo! What's up? 🤩","Hey buddy! 👋"],
+"hello":["Hellooo! 😜","Hi hi! 😎","Yo yo! 😏"],
+"how are you":["I'm awesomeee 😎💥 How about you?","Feeling fab 😎✨","Alive and kickin' 😎🔥"],
+"help":["Sure! 😎 Type 'games', 'math', 'story', 'diary', or 'fun' to explore my features 😎"],
+"bye":["Aww, see ya later 😎✌️","Catch you later buddy! 🤩","Bye bye! Keep it cool 😎"],
+"fun":["Let's play a game 😏","Time to have some fun 😎","Yaaayyy! 🎉🤩"],
+"joke":["Why did the computer go to the doctor? It had a virus! 😜","I would tell you a UDP joke, but you might not get it 😎"],
+"geofonx":["GeofonX is Africa's Tech Router 😎🌍 Founded by Moses Ugoabunwa, CEO of Geofonx Communications 😏"],
+"default":["Interesting! 😎","Hmmm 😏","Lol, tell me more! 🤩"]
+};
+
+function processMessage(msg){
+    if(!msg) return;
+    addMessage('user',msg);
+    msg=msg.toLowerCase();
+    if(msg.includes('game')||msg.includes('games')){openModal('Games');return;}
+    if(msg.includes('math')){openModal('STEM');return;}
+    if(msg.includes('story')){openModal('Creativity');return;}
+    if(msg.includes('diary')||msg.includes('safe')){openModal('Personal');return;}
+    if(msg.includes('fun')||msg.includes('joke')){openModal('Fun');return;}
+    if(msg.includes('teach')){openModal('Teach'); return;}
+    if(msg.includes('help')){ 
+        addMessage('sonia',"Here’s what I can do 😎:\n- Type 'games' to open Game Zone\n- Type 'math' to open Math Helper\n- Type 'story' for Creativity Lab\n- Type 'diary' to open your Safe\n- Type 'fun' for jokes and fortune cookies"); 
+        return;
+    }
+    let found=false;
+    for(const key in englishResponses){
+        if(msg.includes(key)){
+            const replies=englishResponses[key];
+            const reply=replies[Math.floor(Math.random()*replies.length)];
+            addMessage('sonia',reply);
+            found=true;
+            break;
+        }
+    }
+    if(!found){
+        const reply=englishResponses["default"][Math.floor(Math.random()*englishResponses["default"].length)];
+        addMessage('sonia',reply);
+    }
+}
+
+// ---------- Modal Functions ----------
+window.openModal=function(feature){
+    modalBody.innerHTML='';
+    switch(feature){
+        case 'STEM':
+            modalBody.innerHTML=`<h4>Math Helper 😎</h4>
+            <input id='mathInput' placeholder='Enter math problem'/>
+            <button class='action-btn' onclick='solveMath()'>Solve</button>
+            <div id='mathOutput'></div>`; break;
+        case 'Games':
+            modalBody.innerHTML=`<h4>Games Zone 😏</h4>
+            <button class='action-btn' onclick='startTicTacToe()'>Tic-Tac-Toe</button>
+            <button class='action-btn' onclick='startGuessNumber()'>Guess the Number</button>
+            <div id='gameOutput'></div>`; break;
+        case 'Creativity':
+            modalBody.innerHTML=`<h4>Story Generator 😎</h4>
+            <input id='storyInput' placeholder='Type a story prompt'/>
+            <button class='action-btn' onclick='generateStory()'>Generate</button>
+            <div id='storyOutput'></div>`; break;
+        case 'Personal':
+            modalBody.innerHTML=`<h4>Diary (Safe) 🔒</h4>
+            <input id='diaryPass' type='password' placeholder='Enter diary password'/>
+            <button class='action-btn' onclick='openDiary()'>Open</button>
+            <div id='diaryContent'></div>`; break;
+        case 'Fun':
+            modalBody.innerHTML=`<h4>Fun Zone 😎</h4>
+            <button class='action-btn' onclick='funJoke()'>Joke</button>
+            <button class='action-btn' onclick='funFortune()'>Fortune Cookie</button>
+            <div id='funOutput'></div>`; break;
+        case 'Teach':
+            modalBody.innerHTML=`<h4>Teach Mode 😎</h4><p>This will let Sonia learn new phrases or facts you teach her (placeholder for future memory mode)</p>`; break;
+    }
+    featureModal.style.display='flex';
+}
+window.closeModal=function(){featureModal.style.display='none';}
+
+// ---------- Math Helper ----------
+window.solveMath=function(){
+    const input=document.getElementById('mathInput').value;
+    try{
+        let answer=eval(input);
+        document.getElementById('mathOutput').innerHTML="Answer: "+answer;
+    }catch(e){
+        document.getElementById('mathOutput').innerHTML="Hmm 🤔 I can't solve that!";
+    }
+}
+
+// ---------- Tic-Tac-Toe ----------
+let tttBoardArr, tttTurn;
+window.startTicTacToe=function(){
+    const output=document.getElementById('gameOutput');
+    tttBoardArr=['','','','','','','','',''];
+    tttTurn='X';
+    renderTicTacToe();
+}
+function renderTicTacToe(){
+    const board=document.getElementById('gameOutput');
+    board.innerHTML='';
+    for(let i=0;i<9;i++){
+        let cell=document.createElement('button');
+        cell.style.width='30%';
+        cell.style.height='50px';
+        cell.style.margin='2px';
+        cell.innerHTML=tttBoardArr[i];
+        cell.onclick=()=>{if(tttBoardArr[i]===''){tttBoardArr[i]=tttTurn; tttTurn=(tttTurn==='X'?'O':'X'); renderTicTacToe(); checkTicTacToe();}};
+        board.appendChild(cell);
+    }
+}
+function checkTicTacToe(){
+    const combos=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for(const c of combos){
+        if(tttBoardArr[c[0]] && tttBoardArr[c[0]]===tttBoardArr[c[1]] && tttBoardArr[c[1]]===tttBoardArr[c[2]]){
+            alert('Game Over! Winner: '+tttBoardArr[c[0]]);
+            startTicTacToe();
+            return;
+        }
+    }
+    if(!tttBoardArr.includes('')){alert('Draw!'); startTicTacToe();}
+}
+
+// ---------- Guess Number ----------
+let guessNumberAnswer;
+window.startGuessNumber=function(){
+    guessNumberAnswer=Math.floor(Math.random()*100)+1;
+    const output=document.getElementById('gameOutput');
+    output.innerHTML="<p>Guess a number between 1 and 100</p><input id='guessInput' type='number' style='width:50px;'/> <button onclick='checkGuess()'>Try</button>";
+}
+window.checkGuess=function(){
+    const val=parseInt(document.getElementById('guessInput').value);
+    const output=document.getElementById('gameOutput');
+    if(val<guessNumberAnswer) output.innerHTML+="<p>Too low 😏</p>";
+    else if(val>guessNumberAnswer) output.innerHTML+="<p>Too high 😎</p>";
+    else output.innerHTML+="<p>Correct! 🎉 You guessed it!</p>";
+}
+
+// ---------- Story Generator ----------
+window.generateStory=function(){
+    const prompt=document.getElementById('storyInput').value;
+    if(!prompt){document.getElementById('storyOutput').innerHTML='Please enter a prompt 😏'; return;}
+    document.getElementById('storyOutput').innerHTML="Once upon a time... "+prompt+" 😎✨";
+}
+
+// ---------- Diary Safe ----------
+let diaryPass='';
+window.openDiary=function(){
+    const input=document.getElementById('diaryPass').value;
+    if(!diaryPass){diaryPass=input; alert('Diary password set! 🔒');}
+    if(input!==diaryPass){alert('Incorrect password 😏'); return;}
+    let content=localStorage.getItem('diaryContent')||'Your diary is empty 😎';
+    const diary=document.getElementById('diaryContent');
+    diary.innerHTML="<textarea id='diaryText'>"+content+"</textarea><button onclick='saveDiary()'>Save</button>";
+}
+window.saveDiary=function(){
+    const text=document.getElementById('diaryText').value;
+    localStorage.setItem('diaryContent',text);
+    alert('Saved! 😎');
+}
+
+// ---------- Fun Zone ----------
+window.funJoke=function(){
+    const jokes=["Why did the computer go to school? To improve its byte 😎","I told my computer I needed a break, now it won't stop sending me KitKat ads 😂"];
+    const out=document.getElementById('funOutput');
+    out.innerHTML=jokes[Math.floor(Math.random()*jokes.length)];
+}
+window.funFortune=function(){
+    const fortunes=["You will code something amazing today 😎","A surprise awaits you 🤩","Someone will compliment your skills today 😏"];
+    const out=document.getElementById('funOutput');
+    out.innerHTML=fortunes[Math.floor(Math.random()*fortunes.length)];
+}
+});
+</script>
+</body>
+</html>
